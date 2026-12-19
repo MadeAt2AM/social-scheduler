@@ -56,3 +56,4 @@ want them. `build-containers.yml` only runs on tags.
 
 - `apps/frontend/src/app/(app)/(preview)/privacy/page.tsx` and `.../terms/page.tsx`: public pages at `/privacy` and `/terms`, for the TikTok, Meta and Google app reviews. Shared layout in `apps/frontend/src/components/custom/legal-page.tsx`.
 - `apps/frontend/src/proxy.ts`: lets `/privacy` and `/terms` through without a sign-in.
+- `docker-compose.dokploy.yml`: `pull_policy: always` on the app, because Dokploy runs `compose up`, which otherwise keeps the cached `:latest` image. Contact email for the legal pages is `LEGAL_CONTACT_EMAIL` in `legal-page.tsx`.

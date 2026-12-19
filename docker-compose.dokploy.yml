@@ -9,6 +9,9 @@
 services:
   postiz:
     image: ghcr.io/madeat2am/social-scheduler:${IMAGE_TAG:-latest}
+    # Dokploy runs "compose up", which keeps a cached :latest; always pull so
+    # every deploy runs the newest image
+    pull_policy: always
     restart: always
     env_file:
       - .env

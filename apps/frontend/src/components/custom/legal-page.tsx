@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 // sign-in, because TikTok, Meta and Google review them.
 
 export const LEGAL_EFFECTIVE_DATE = '19 December 2026';
+export const LEGAL_CONTACT_EMAIL = 'chris@cyberslide.net';
 
 export const LegalSection = ({
   title,
@@ -31,8 +32,8 @@ export const LegalLink = ({
   <a
     href={href}
     className="underline hover:opacity-80"
-    target={href.startsWith('/') ? undefined : '_blank'}
-    rel={href.startsWith('/') ? undefined : 'noopener noreferrer'}
+    target={href.startsWith('http') ? '_blank' : undefined}
+    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
   >
     {children}
   </a>
@@ -58,6 +59,9 @@ export const LegalPage = ({
       <footer className="flex gap-[16px] border-t border-white/10 pt-[20px] text-[14px] opacity-80">
         <LegalLink href="/privacy">Privacy Policy</LegalLink>
         <LegalLink href="/terms">Terms of Service</LegalLink>
+        <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
+          {LEGAL_CONTACT_EMAIL}
+        </LegalLink>
         <LegalLink href="/auth/login">Sign in</LegalLink>
       </footer>
     </main>
