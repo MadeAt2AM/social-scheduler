@@ -57,3 +57,9 @@ want them. `build-containers.yml` only runs on tags.
 - `apps/frontend/src/app/(app)/(preview)/privacy/page.tsx` and `.../terms/page.tsx`: public pages at `/privacy` and `/terms`, for the TikTok, Meta and Google app reviews. Shared layout in `apps/frontend/src/components/custom/legal-page.tsx`.
 - `apps/frontend/src/proxy.ts`: lets `/privacy` and `/terms` through without a sign-in.
 - `docker-compose.dokploy.yml`: `pull_policy: always` on the app, because Dokploy runs `compose up`, which otherwise keeps the cached `:latest` image. Contact email for the legal pages is `LEGAL_CONTACT_EMAIL` in `legal-page.tsx`.
+
+## Public home page, TikTok post screen, domain
+
+- `apps/frontend/src/app/(app)/(preview)/welcome/page.tsx`: public home page. `proxy.ts` shows it at `/` to signed-out visitors (signed-in people still go to the calendar).
+- `apps/frontend/src/components/new-launch/providers/tiktok/tiktok.provider.tsx` and `tiktok.dto.ts`, plus `creatorInfo()` in `tiktok.provider.ts`: the TikTok post screen follows TikTok's content sharing guidelines (creator nickname, privacy options from creator info with no default, interactions off by default and greyed when the creator disabled them, disclosure labels, Music Usage Confirmation line, processing notice).
+- Domain is `scheduler.miniprojectlab.com`. On an existing app the deploy script only rewrites the `APP_URL` line of the Dokploy environment when the domain changes; every other line stays as it is.

@@ -127,7 +127,26 @@ X_CLIENT_SECRET="
     --arg id "$compose_id" --arg url "$GIT_URL" --arg br "$GIT_BRANCH" --arg env "$env_text" \
     '{composeId:$id, sourceType:"git", customGitUrl:$url, customGitBranch:$br, composePath:"./docker-compose.dokploy.yml", env:$env}')" >/dev/null
 else
-  echo "The app already exists; keeping its environment as it is"
+  # Keep every line of the existing environment. Only APP_URL follows
+  # APP_DOMAIN, so a domain move updates the app's URLs and nothing else.
+  current_env="$(echo "$compose_info" | jq -r '.env // empty')"
+  want="APP_URL=https://${APP_DOMAIN}"
+  if [ -z "$current_env" ]; then
+    echo "Could not read the app's environment; leaving it as it is"
+  elif printf '%s\n' "$current_env" | grep -qxF "$want"; then
+    echo "The app already exists; keeping its environment as it is"
+  else
+    new_env="$(jq -rn --arg env "$current_env" --arg want "$want" '
+      ($env | split("\n")) as $lines
+      | if any($lines[]; startswith("APP_URL=")) then
+          $lines | map(if startswith("APP_URL=") then $want else . end)
+        else
+          [$want] + $lines
+        end
+      | join("\n")')"
+    echo "Pointing APP_URL at https://${APP_DOMAIN}; every other environment line stays the same"
+    call POST compose.update "$(jq -nc --arg id "$compose_id" --arg env "$new_env" '{composeId:$id, env:$env}')" >/dev/null
+  fi
 fi
 
 domains="$(call GET "domain.byComposeId?composeId=${compose_id}")"

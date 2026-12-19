@@ -2,7 +2,7 @@
 #
 # Dokploy writes the app's Environment tab into .env next to this file.
 # No ports are published: Dokploy's Domains tab routes
-# postiz.miniprojectlab.com to the "postiz" service on port 5000.
+# scheduler.miniprojectlab.com to the "postiz" service on port 5000.
 # No container_name and no fixed network names, so nothing here can clash
 # with other projects on the same server.
 

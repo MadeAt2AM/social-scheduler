@@ -30,7 +30,7 @@ jobs:
           DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
           PROJECT_NAME: social-scheduler
           COMPOSE_NAME: social-scheduler
-          APP_DOMAIN: postiz.miniprojectlab.com
+          APP_DOMAIN: scheduler.miniprojectlab.com
           GIT_URL: https://github.com/MadeAt2AM/social-scheduler.git
           GIT_BRANCH: main
           INSTANCE_ADMIN_EMAILS: ${{ vars.INSTANCE_ADMIN_EMAILS }}

@@ -52,7 +52,9 @@ export async function proxy(request: NextRequest) {
     // the page of a deletion link handles signed-out visitors itself
     nextUrl.pathname.startsWith('/delete-account/') ||
     // social-scheduler: public legal pages, reviewed by TikTok, Meta and Google
-    ['/privacy', '/privacy/', '/terms', '/terms/'].includes(nextUrl.pathname) ||
+    ['/privacy', '/privacy/', '/terms', '/terms/', '/welcome', '/welcome/'].includes(
+      nextUrl.pathname
+    ) ||
     // the consent screen of MCP / OAuth clients handles signed-out visitors
     // itself (sign in and come back, or connect a self-hosted instance)
     nextUrl.pathname.startsWith('/oauth/authorize')
@@ -97,6 +99,18 @@ export async function proxy(request: NextRequest) {
     process.env.DISABLE_REGISTRATION === 'true'
   ) {
     return NextResponse.redirect(new URL('/auth/login', nextUrl.href));
+  }
+
+  // social-scheduler: signed-out visitors to the root see the public home
+  // page instead of the sign-in screen (needed for the platform app reviews)
+  if (
+    nextUrl.pathname === '/' &&
+    !authCookie &&
+    !nextUrl.searchParams.get('org')
+  ) {
+    return NextResponse.rewrite(new URL('/welcome', nextUrl.href), {
+      request: { headers: requestHeaders },
+    });
   }
 
   const org = nextUrl.searchParams.get('org');

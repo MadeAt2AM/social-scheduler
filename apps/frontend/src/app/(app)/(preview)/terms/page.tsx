@@ -17,7 +17,7 @@ export default function TermsPage() {
       <LegalSection title="Agreement">
         <p>
           These terms apply to your use of Social Scheduler at
-          postiz.miniprojectlab.com (the &quot;service&quot;). By signing in or
+          scheduler.miniprojectlab.com (the &quot;service&quot;). By signing in or
           using the service, you agree to them and to our{' '}
           <LegalLink href="/privacy">Privacy Policy</LegalLink>. If you do not
           agree, please do not use the service.

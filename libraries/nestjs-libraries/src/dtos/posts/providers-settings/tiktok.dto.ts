@@ -1,5 +1,6 @@
 import {
-  IsBoolean, ValidateIf, IsIn, IsString, MaxLength, IsOptional, IsDefined, IsNumber, Min, Max, ValidateNested
+  IsBoolean, ValidateIf, IsIn, IsString, MaxLength, IsOptional, IsDefined, IsNumber, Min, Max, ValidateNested,
+  Validate, ValidatorConstraint, ValidatorConstraintInterface, ValidationArguments
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { JSONSchema } from 'class-validator-jsonschema';
@@ -68,6 +69,33 @@ export class TikTokLocation {
 // them (its Content Posting API has no music_sound_info / location fields).
 // Fields stay required here (existing clients depend on it); the constraints are
 // documented, not enforced.
+// social-scheduler: rules from TikTok's content sharing guidelines.
+// A disclosed post must say whether it promotes yourself, a third party or both.
+@ValidatorConstraint({ name: 'tiktokDisclosureChoice', async: false })
+class TikTokDisclosureChoice implements ValidatorConstraintInterface {
+  validate(value: any, args: ValidationArguments) {
+    const o = args.object as any;
+    if (!value || o.content_posting_method === 'UPLOAD') return true;
+    return !!(o.brand_organic_toggle || o.brand_content_toggle);
+  }
+  defaultMessage() {
+    return 'You need to indicate if your content promotes yourself, a third party, or both';
+  }
+}
+
+// Branded content can't be private.
+@ValidatorConstraint({ name: 'tiktokBrandedNotPrivate', async: false })
+class TikTokBrandedNotPrivate implements ValidatorConstraintInterface {
+  validate(value: any, args: ValidationArguments) {
+    const o = args.object as any;
+    if (o.content_posting_method === 'UPLOAD') return true;
+    return !(o.brand_content_toggle && value === 'SELF_ONLY');
+  }
+  defaultMessage() {
+    return 'Branded content visibility cannot be set to private.';
+  }
+}
+
 export class TikTokDto {
   @ValidateIf((p) => p.title)
   @MaxLength(90)
@@ -77,13 +105,19 @@ export class TikTokDto {
   })
   title: string;
 
-  @IsIn([
-    'PUBLIC_TO_EVERYONE',
-    'MUTUAL_FOLLOW_FRIENDS',
-    'FOLLOWER_OF_CREATOR',
-    'SELF_ONLY',
-  ])
-  @IsString()
+  // UPLOAD mode ignores privacy, and the screen hides the choice there
+  @ValidateIf((o) => o.content_posting_method !== 'UPLOAD')
+  @IsIn(
+    [
+      'PUBLIC_TO_EVERYONE',
+      'MUTUAL_FOLLOW_FRIENDS',
+      'FOLLOWER_OF_CREATOR',
+      'SELF_ONLY',
+    ],
+    { message: 'Choose who can see this TikTok post' }
+  )
+  @IsString({ message: 'Choose who can see this TikTok post' })
+  @Validate(TikTokBrandedNotPrivate)
   @JSONSchema({
     description:
       'Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD.',
@@ -130,6 +164,15 @@ export class TikTokDto {
       'Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD.',
   })
   brand_content_toggle: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  @Validate(TikTokDisclosureChoice)
+  @JSONSchema({
+    description:
+      'Turns on the commercial content disclosure. When true, set brand_organic_toggle, brand_content_toggle or both.',
+  })
+  disclose?: boolean;
 
   @IsBoolean()
   @IsOptional()

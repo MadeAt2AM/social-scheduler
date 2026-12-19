@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy">
       <LegalSection title="About this service">
         <p>
-          Social Scheduler (at postiz.miniprojectlab.com) is a private,
+          Social Scheduler (at scheduler.miniprojectlab.com) is a private,
           invitation-only tool for planning and publishing posts to social media
           accounts. It is run for a small group of people who manage their own
           channels. It is based on the open-source Postiz project. This policy

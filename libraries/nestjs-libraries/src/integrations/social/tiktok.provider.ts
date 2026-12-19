@@ -24,6 +24,7 @@ import { createReadStream } from 'fs';
 import { getSsrfSafeDispatcher } from '@gitroom/nestjs-libraries/dtos/webhooks/ssrf.safe.dispatcher';
 import { Integration } from '@prisma/client';
 import { Rules } from '@gitroom/nestjs-libraries/chat/rules.description.decorator';
+import { DashboardFunction } from '@gitroom/nestjs-libraries/integrations/dashboard.function.decorator';
 
 @Rules(
   [
@@ -417,6 +418,44 @@ export class TiktokProvider extends SocialAbstract implements SocialProvider {
       picture: avatar_url,
       username: username,
     };
+  }
+
+  // social-scheduler: the post screen reads the creator's latest info, as
+  // TikTok's content sharing guidelines require (nickname, privacy options,
+  // disabled interactions, max video length, whether they can post now).
+  @DashboardFunction()
+  async creatorInfo(accessToken: string) {
+    try {
+      const res = await fetch(
+        'https://open.tiktokapis.com/v2/post/publish/creator_info/query/',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json; charset=UTF-8',
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
+      const body = await res.json();
+      const data = body?.data || {};
+      const code = body?.error?.code || (res.ok ? 'ok' : 'error');
+      return {
+        canPost: code === 'ok',
+        errorCode: code,
+        nickname: data.creator_nickname || '',
+        username: data.creator_username || '',
+        avatar: data.creator_avatar_url || '',
+        privacyLevelOptions: Array.isArray(data.privacy_level_options)
+          ? data.privacy_level_options
+          : [],
+        commentDisabled: !!data.comment_disabled,
+        duetDisabled: !!data.duet_disabled,
+        stitchDisabled: !!data.stitch_disabled,
+        maxVideoPostDurationSec: data.max_video_post_duration_sec || 0,
+      };
+    } catch (err) {
+      return { canPost: true, errorCode: 'unavailable', privacyLevelOptions: [] };
+    }
   }
 
   async maxVideoLength(accessToken: string) {

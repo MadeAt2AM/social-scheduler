@@ -202,7 +202,7 @@ This repository's source code is available under the [AGPL-3.0 license](LICENSE)
 ## This fork: social-scheduler
 
 A self-hosted copy of Postiz for a small private group, deployed on Dokploy at
-`postiz.miniprojectlab.com`. Changes: invite-only accounts managed from an
+`scheduler.miniprojectlab.com`. Changes: invite-only accounts managed from an
 admin area, SMTP set up from the admin area, 10 GB of storage per account with
 automatic clean-up, and Import from link (Cloudinary, Google Drive, Dropbox,
 OneDrive, direct links). See [DEPLOY.md](DEPLOY.md) and
