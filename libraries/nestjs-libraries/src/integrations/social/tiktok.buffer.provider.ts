@@ -141,9 +141,17 @@ export class TiktokBufferProvider extends SocialAbstract implements SocialProvid
     } catch (e) {
       return 'Paste your Buffer API key';
     }
-    const key = (body.apiKey || '').trim();
+    // Spaces and line breaks sneak in when a key is copied; drop them
+    const key = (body.apiKey || '').replace(/\s+/g, '');
     const wanted = (body.channel || '').trim().toLowerCase();
     if (!key) return 'Paste your Buffer API key';
+    // Buffer shows a saved key as dots; only the full key works
+    if (/[\u2022\u25CF\u00B7*]/.test(key)) {
+      return 'This looks like a hidden key. Copy the full key from Buffer, or create a new one.';
+    }
+    if (!/^[\x21-\x7E]+$/.test(key)) {
+      return 'The key has characters a Buffer key never has. Copy the full key from Buffer again, or create a new one.';
+    }
 
     try {
       const { account } = await this.gql(
@@ -207,7 +215,7 @@ export class TiktokBufferProvider extends SocialAbstract implements SocialProvid
       if (e instanceof BufferApiError && e.unauthorized) {
         return 'Buffer did not accept this API key. Check it and that it has posts, assets and account access.';
       }
-      return `Could not reach Buffer: ${e?.message || 'unknown error'}`;
+      return 'Could not reach Buffer just now. Check the key and try again in a minute.';
     }
   }
 
