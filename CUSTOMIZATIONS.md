@@ -1,0 +1,52 @@
+# Changes on top of Postiz
+
+Upstream: https://github.com/gitroomhq/postiz-app (AGPL-3.0). This fork keeps
+its changes small and in their own folders so upstream releases merge easily.
+
+## New files
+
+| Path | What it does |
+| --- | --- |
+| `libraries/nestjs-libraries/src/custom/instance.settings.service.ts` | Instance settings stored in the database: sign-up mode, allowlist, storage per account, clean-up delay, SMTP. Promotes `INSTANCE_ADMIN_EMAILS` (or the first account) to instance admin |
+| `libraries/nestjs-libraries/src/custom/signup.gate.service.ts` | Invite-only sign-up: closed, allowlist or open |
+| `libraries/nestjs-libraries/src/custom/storage.quota.service.ts` | 10 GB per account limit and removal of files 7 days after their posts are published |
+| `libraries/nestjs-libraries/src/custom/db.smtp.provider.ts` | Sends email with the SMTP settings from the admin area |
+| `libraries/nestjs-libraries/src/custom/supported.links.ts` | Turns Google Drive, Dropbox and OneDrive share links into download links |
+| `apps/backend/src/custom/instance-admin.controller.ts` | `/instance-admin/*` API for the admin area |
+| `apps/backend/src/custom/link-import.controller.ts` | `/media-links/import` for Import from link |
+| `apps/frontend/src/components/custom/*` | Admin area page and the Import from link button |
+| `apps/frontend/src/app/(app)/(site)/admin/instance/page.tsx` | The admin area at `/admin/instance` |
+| `docker-compose.dokploy.yml`, `.env.dokploy.example` | Dokploy stack |
+| `.github/workflows/social-scheduler-*.yml`, `.github/scripts/dokploy-deploy.sh` | Image build and Dokploy deploy |
+| `DEPLOY.md`, `CUSTOMIZATIONS.md` | Docs |
+
+## Upstream files touched (small hooks only)
+
+| File | Change |
+| --- | --- |
+| `libraries/nestjs-libraries/src/database/prisma/schema.prisma` | Adds the `InstanceSetting` model at the end |
+| `libraries/nestjs-libraries/src/database/prisma/database.module.ts` | Registers the three custom services |
+| `libraries/nestjs-libraries/src/database/prisma/media/media.service.ts` | `saveFile` checks the storage limit and records the file size |
+| `libraries/nestjs-libraries/src/services/email.service.ts` | Uses the admin's SMTP settings when they are turned on |
+| `apps/backend/src/services/auth/auth.service.ts` | `canRegister` asks the sign-up gate first |
+| `apps/backend/src/api/api.module.ts` | Registers the two custom controllers |
+| `apps/frontend/src/components/media/media.component.tsx` | Adds the Import from link button |
+| `apps/frontend/src/components/layout/impersonate.tsx` | Adds an Admin link to the admin bar |
+
+## Taking upstream updates
+
+```bash
+git remote add upstream https://github.com/gitroomhq/postiz-app.git  # once
+git fetch upstream
+git merge upstream/main      # resolve conflicts in the files listed above
+git push origin main         # builds and deploys
+```
+
+Back up the Postgres volume before merging a big upstream release, because
+database changes are applied when the app starts.
+
+## Upstream workflows
+
+The upstream workflows are kept so merges stay clean. `stale.yml` and
+`codeql.yml` act on this repo too; turn them off under Actions if you don't
+want them. `build-containers.yml` only runs on tags.

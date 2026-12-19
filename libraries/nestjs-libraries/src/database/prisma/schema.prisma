@@ -1948,3 +1948,11 @@ model Announcement {
   color       AnnouncementColor @default(INFO)
   createdAt   DateTime          @default(now())
 }
+
+// social-scheduler customisation: instance-wide settings edited from the
+// admin area (SMTP, sign-up mode, storage limits). See CUSTOMIZATIONS.md
+model InstanceSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

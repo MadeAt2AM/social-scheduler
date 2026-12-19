@@ -7,6 +7,9 @@ import { SesProvider } from '@gitroom/nestjs-libraries/emails/ses.provider';
 import { TemporalService } from 'nestjs-temporal-core';
 import { timer } from '@gitroom/helpers/utils/timer';
 import { randomUUID } from 'crypto';
+// social-scheduler customisation: SMTP set up from the admin area
+import { InstanceSettingsService } from '@gitroom/nestjs-libraries/custom/instance.settings.service';
+import { DbSmtpProvider } from '@gitroom/nestjs-libraries/custom/db.smtp.provider';
 
 @Injectable()
 export class EmailService {
@@ -22,7 +25,29 @@ export class EmailService {
   }
 
   hasProvider() {
-    return !(this.emailService instanceof EmptyProvider);
+    return (
+      !!InstanceSettingsService.current?.isSmtpActive() ||
+      !(this.emailService instanceof EmptyProvider)
+    );
+  }
+
+  // social-scheduler customisation: the admin's SMTP settings win over the
+  // EMAIL_* environment variables when they are turned on
+  private activeSender() {
+    const settings = InstanceSettingsService.current;
+    const smtp = settings?.isSmtpActive() ? settings.getSmtp() : null;
+    if (smtp) {
+      return {
+        provider: new DbSmtpProvider(smtp) as EmailInterface,
+        fromName: smtp.fromName || smtp.fromAddress,
+        fromAddress: smtp.fromAddress,
+      };
+    }
+    return {
+      provider: this.emailService,
+      fromName: process.env.EMAIL_FROM_NAME,
+      fromAddress: process.env.EMAIL_FROM_ADDRESS,
+    };
   }
 
   selectProvider(provider: string) {
@@ -68,7 +93,8 @@ export class EmailService {
       return;
     }
 
-    if (!process.env.EMAIL_FROM_ADDRESS || !process.env.EMAIL_FROM_NAME) {
+    const sender = this.activeSender();
+    if (!sender.fromAddress || !sender.fromName) {
       console.log(
         'Email sender information not found in environment variables'
       );
@@ -126,7 +152,7 @@ export class EmailService {
                         font-weight: 600;
                         color: #1f2937;
                         margin: 0;
-                    ">${process.env.EMAIL_FROM_NAME}</h2>
+                    ">${sender.fromName}</h2>
                     <div style="font-size: 12px">
                       You can change your notification preferences in your <a href="${settingsUrl}">account settings.</a>
                      </div>
@@ -139,12 +165,12 @@ export class EmailService {
     let lastErr: unknown;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const sends = await this.emailService.sendEmail(
+        const sends = await sender.provider.sendEmail(
           to,
           subject,
           modifiedHtml,
-          process.env.EMAIL_FROM_NAME,
-          process.env.EMAIL_FROM_ADDRESS,
+          sender.fromName!,
+          sender.fromAddress!,
           replyTo,
           headers
         );

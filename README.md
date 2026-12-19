@@ -196,3 +196,15 @@ This repository's source code is available under the [AGPL-3.0 license](LICENSE)
 <p align="center">
   <img src="https://github.com/snyk-labs/secure-developer-sample-repo/raw/main/badge_full.svg" alt="Secure Developer Badge Full" width="150">
 </p>
+
+---
+
+## This fork: social-scheduler
+
+A self-hosted copy of Postiz for a small private group, deployed on Dokploy at
+`postiz.miniprojectlab.com`. Changes: invite-only accounts managed from an
+admin area, SMTP set up from the admin area, 10 GB of storage per account with
+automatic clean-up, and Import from link (Cloudinary, Google Drive, Dropbox,
+OneDrive, direct links). See [DEPLOY.md](DEPLOY.md) and
+[CUSTOMIZATIONS.md](CUSTOMIZATIONS.md). Licensed AGPL-3.0 like upstream; the
+full source is this repository.

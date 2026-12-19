@@ -35,6 +35,8 @@ import { MediaComponentInner } from '@gitroom/frontend/components/launches/helpe
 import { AiVideo } from '@gitroom/frontend/components/launches/ai.video';
 import { useModals } from '@gitroom/frontend/components/layout/new-modal';
 import { ThirdPartyMediaLibrary } from '@gitroom/frontend/components/third-parties/third-party.media-library';
+// social-scheduler customisation: import media from a link
+import { ImportFromLink } from '@gitroom/frontend/components/custom/import-from-link';
 import { Dashboard } from '@uppy/react';
 import {
   ChevronLeftIcon,
@@ -502,6 +504,7 @@ export const MediaBox: FC<{
           <div className={clsx('flex gap-[8px]', !standalone && 'mobile:hidden')}>
             {btn}
             <ThirdPartyMediaLibrary onImported={() => mutate()} />
+            <ImportFromLink onImported={() => mutate()} />
           </div>
           {!standalone && !!data?.results?.length && (
             <div className="hidden mobile:block basis-full text-[14px] font-[600]">
@@ -587,6 +590,7 @@ export const MediaBox: FC<{
                 <div className="forceChange flex gap-[8px] mobile:w-full mobile:max-w-[300px] mobile:child:flex-1">
                   {btn}
                   <ThirdPartyMediaLibrary onImported={() => mutate()} />
+                  <ImportFromLink onImported={() => mutate()} />
                 </div>
               </>
             )}
@@ -709,6 +713,7 @@ export const MediaBox: FC<{
               <div className="hidden mobile:flex gap-[8px] mobile:child:flex-1">
                 {btn}
                 <ThirdPartyMediaLibrary onImported={() => mutate()} />
+                <ImportFromLink onImported={() => mutate()} />
               </div>
             )}
             <button

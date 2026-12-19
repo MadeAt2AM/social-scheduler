@@ -17,6 +17,8 @@ import { TrackService } from '@gitroom/nestjs-libraries/track/track.service';
 import { TrackEnum } from '@gitroom/nestjs-libraries/user/track.enum';
 import { isDisposableEmailDomain } from 'disposable-email-domains-js';
 import { isFakeDomain } from 'fakefilter';
+// social-scheduler customisation: invite-only sign-up
+import { SignupGateService } from '@gitroom/nestjs-libraries/custom/signup.gate.service';
 
 @Injectable()
 export class AuthService {
@@ -26,7 +28,8 @@ export class AuthService {
     private _emailService: EmailService,
     private _providerManager: AuthProviderManager,
     private _attributionService: AttributionService,
-    private _trackService: TrackService
+    private _trackService: TrackService,
+    private _signupGate: SignupGateService
   ) {}
 
   // both packages ship their list and match subdomains of a listed domain
@@ -35,7 +38,12 @@ export class AuthService {
     return isDisposableEmailDomain(domain) || !!isFakeDomain(domain);
   }
 
-  async canRegister(provider: string) {
+  async canRegister(provider: string, email?: string | null) {
+    // social-scheduler customisation: the admin's sign-up mode decides first
+    if (!(await this._signupGate.canRegister(email))) {
+      return false;
+    }
+
     if (
       process.env.DISABLE_REGISTRATION !== 'true' ||
       provider === Provider.GENERIC
@@ -73,8 +81,10 @@ export class AuthService {
           throw new Error('Email already exists');
         }
 
-        if (!(await this.canRegister(provider))) {
-          throw new Error('Registration is disabled');
+        if (!(await this.canRegister(provider, body.email || ''))) {
+          throw new Error(
+            'Sign-up is by invitation only. Ask the admin to create your account.'
+          );
         }
 
         const create = await this._organizationService.createOrgAndUser(
@@ -217,8 +227,10 @@ export class AuthService {
       throw new Error('This email domain is not allowed');
     }
 
-    if (!(await this.canRegister(provider))) {
-      throw new Error('Registration is disabled');
+    if (!(await this.canRegister(provider, providerUser.email || ''))) {
+      throw new Error(
+        'Sign-up is by invitation only. Ask the admin to create your account.'
+      );
     }
 
     const create = await this._organizationService.createOrgAndUser(

@@ -60,6 +60,10 @@ import { ErrorsRepository } from '@gitroom/nestjs-libraries/database/prisma/erro
 import { ErrorsService } from '@gitroom/nestjs-libraries/database/prisma/errors/errors.service';
 import { AdminStatsRepository } from '@gitroom/nestjs-libraries/database/prisma/admin-stats/admin-stats.repository';
 import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/admin-stats/admin-stats.service';
+// social-scheduler customisation (see CUSTOMIZATIONS.md)
+import { InstanceSettingsService } from '@gitroom/nestjs-libraries/custom/instance.settings.service';
+import { SignupGateService } from '@gitroom/nestjs-libraries/custom/signup.gate.service';
+import { StorageQuotaService } from '@gitroom/nestjs-libraries/custom/storage.quota.service';
 
 @Global()
 @Module({
@@ -67,6 +71,9 @@ import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/adm
   controllers: [],
   providers: [
     PrismaService,
+    InstanceSettingsService,
+    SignupGateService,
+    StorageQuotaService,
     PrismaRepository,
     PrismaTransaction,
     UsersService,

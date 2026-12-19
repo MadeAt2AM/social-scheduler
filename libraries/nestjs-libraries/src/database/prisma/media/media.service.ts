@@ -1,3 +1,4 @@
+import { StorageQuotaService } from '@gitroom/nestjs-libraries/custom/storage.quota.service';
 import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { MediaRepository } from '@gitroom/nestjs-libraries/database/prisma/media/media.repository';
 import { OpenaiService } from '@gitroom/nestjs-libraries/openai/openai.service';
@@ -91,7 +92,9 @@ export class MediaService {
     private _openAi: OpenaiService,
     private _subscriptionService: SubscriptionService,
     private _videoManager: VideoManager,
-    private _temporalService: TemporalService
+    private _temporalService: TemporalService,
+    // social-scheduler customisation: per-account storage limit
+    private _storageQuota: StorageQuotaService
   ) {}
 
   async deleteMedia(org: string, id: string) {
@@ -169,18 +172,23 @@ export class MediaService {
       : this.saveFile(org, uploaded.originalname, uploaded.path);
   }
 
-  saveFile(
+  async saveFile(
     org: string,
     fileName: string,
     filePath: string,
     originalName?: string
   ) {
-    return this._mediaRepository.saveFile(
+    // social-scheduler customisation: refuse uploads past the account's
+    // storage limit and remember each file's size
+    const size = await this._storageQuota.assertCanStore(org, filePath);
+    const media = await this._mediaRepository.saveFile(
       org,
       fileName,
       filePath,
       originalName
     );
+    await this._storageQuota.recordSize(media.id, size).catch(() => {});
+    return media;
   }
 
   // Saves an upload and, when a normalizer is configured, hands it to the

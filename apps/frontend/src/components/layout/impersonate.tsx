@@ -1434,6 +1434,21 @@ const ViewStats = () => {
   );
 };
 
+// social-scheduler customisation: link to the instance admin area
+const ViewInstanceAdmin = () => {
+  const handleClick = useCallback(() => {
+    window.location.href = '/admin/instance';
+  }, []);
+  return (
+    <div
+      className="px-[10px] rounded-[4px] bg-green-700 text-white cursor-pointer whitespace-nowrap"
+      onClick={handleClick}
+    >
+      Admin: accounts and settings
+    </div>
+  );
+};
+
 const ImportDebugPost = () => {
   const { openModal } = useModals();
   const t = useT();
@@ -1724,6 +1739,7 @@ export const Impersonate = () => {
                 <AddAnnouncement />
                 <ViewErrors />
                 <ViewStats />
+                <ViewInstanceAdmin />
               </div>
             )}
           </div>

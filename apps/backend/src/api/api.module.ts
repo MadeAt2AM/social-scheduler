@@ -49,6 +49,9 @@ import {
 } from '@gitroom/backend/api/routes/oauth.controller';
 import { AnnouncementsController } from '@gitroom/backend/api/routes/announcements.controller';
 import { AdminController } from '@gitroom/backend/api/routes/admin.controller';
+// social-scheduler customisation (see CUSTOMIZATIONS.md)
+import { InstanceAdminController } from '@gitroom/backend/custom/instance-admin.controller';
+import { LinkImportController } from '@gitroom/backend/custom/link-import.controller';
 import { AuthProviderManager } from '@gitroom/backend/services/auth/providers/providers.manager';
 import { GithubProvider } from '@gitroom/backend/services/auth/providers/github.provider';
 import { GoogleProvider } from '@gitroom/backend/services/auth/providers/google.provider';
@@ -80,6 +83,8 @@ const authenticatedController = [
   OAuthAuthorizedController,
   AnnouncementsController,
   AdminController,
+  InstanceAdminController,
+  LinkImportController,
 ];
 @Module({
   imports: [UploadModule],

@@ -1,0 +1,42 @@
+# social-scheduler: creates the Dokploy project on the first run and deploys
+# the app. It only touches its own project and app (see the script).
+name: "Scheduler: deploy to Dokploy"
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Scheduler: build image"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduler-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'MadeAt2AM/social-scheduler' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        env:
+          DOKPLOY_URL: https://panel.cyberslide.net
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          PROJECT_NAME: social-scheduler
+          COMPOSE_NAME: social-scheduler
+          APP_DOMAIN: postiz.miniprojectlab.com
+          GIT_URL: https://github.com/MadeAt2AM/social-scheduler.git
+          GIT_BRANCH: main
+          INSTANCE_ADMIN_EMAILS: ${{ vars.INSTANCE_ADMIN_EMAILS }}
+        run: |
+          if [ -z "$DOKPLOY_API_KEY" ]; then
+            echo "The DOKPLOY_API_KEY secret is not set yet, so nothing was deployed. See DEPLOY.md."
+            exit 0
+          fi
+          bash .github/scripts/dokploy-deploy.sh
