@@ -51,3 +51,8 @@ database changes are applied when the app starts.
 The upstream workflows are kept so merges stay clean. `stale.yml` and
 `codeql.yml` act on this repo too; turn them off under Actions if you don't
 want them. `build-containers.yml` only runs on tags.
+
+## Privacy Policy and Terms of Service
+
+- `apps/frontend/src/app/(app)/(preview)/privacy/page.tsx` and `.../terms/page.tsx`: public pages at `/privacy` and `/terms`, for the TikTok, Meta and Google app reviews. Shared layout in `apps/frontend/src/components/custom/legal-page.tsx`.
+- `apps/frontend/src/proxy.ts`: lets `/privacy` and `/terms` through without a sign-in.

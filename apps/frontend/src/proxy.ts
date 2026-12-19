@@ -51,6 +51,8 @@ export async function proxy(request: NextRequest) {
     nextUrl.pathname.startsWith('/review-ask/') ||
     // the page of a deletion link handles signed-out visitors itself
     nextUrl.pathname.startsWith('/delete-account/') ||
+    // social-scheduler: public legal pages, reviewed by TikTok, Meta and Google
+    ['/privacy', '/privacy/', '/terms', '/terms/'].includes(nextUrl.pathname) ||
     // the consent screen of MCP / OAuth clients handles signed-out visitors
     // itself (sign in and come back, or connect a self-hosted instance)
     nextUrl.pathname.startsWith('/oauth/authorize')
