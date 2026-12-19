@@ -71,3 +71,9 @@ want them. `build-containers.yml` only runs on tags.
 - `components/new-layout/logo.tsx` and `components/ui/logo-text.component.tsx` show those images. The sign-in page shows the tagline instead of Postiz's user count and testimonials.
 - The word "Postiz" in strings people see (UI text, translations, emails, tool descriptions) is now "Schedulify". Code comments, package names, env vars and documentation links (docs.postiz.com) are unchanged.
 - Postiz is AGPL-3.0: `LICENSE` and copyright notices stay, and the public pages link to this repo as "Source code".
+
+## TikTok (via Buffer)
+
+- `libraries/nestjs-libraries/src/integrations/social/tiktok.buffer.provider.ts` (identifier `tiktok-buffer`), settings `dtos/posts/providers-settings/tiktok.buffer.dto.ts`, screen `apps/frontend/src/components/new-launch/providers/tiktok-buffer/`. Registered in `integration.manager.ts`, `all.providers.settings.ts` and `show.all.providers.tsx`.
+- Each person connects with their own Buffer API key (needs posts, assets and account access) and, if they have several, the TikTok channel name. The key is stored with the channel token, which the app encrypts at rest.
+- At publish time the media is uploaded to Buffer from its public URL (`uploads.buffer.com/uploads/url`), then `createPost` runs with `mode: shareNow`; the status is polled with the `post` query until `sent` or `error`.
