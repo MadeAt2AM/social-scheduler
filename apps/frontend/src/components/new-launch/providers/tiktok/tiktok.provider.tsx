@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  FC,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { useCustomProviderFunction } from '@gitroom/frontend/components/launches/helpers/use.custom.provider.function';
 import {
   PostComment,
@@ -35,7 +30,9 @@ const TikTokSettings: FC<{
   const isBusiness = integration?.identifier === 'tiktok-business';
 
   const isTitle = useMemo(() => {
-    return value?.[0]?.image?.some((p) => (p?.path?.indexOf?.('mp4') ?? -1) === -1);
+    return value?.[0]?.image?.some(
+      (p) => (p?.path?.indexOf?.('mp4') ?? -1) === -1
+    );
   }, [value]);
 
   const hasMedia = (value?.[0]?.image?.length ?? 0) > 0;
@@ -72,9 +69,13 @@ const TikTokSettings: FC<{
   const stitchDisabled = !!creator?.stitchDisabled;
   const cannotPost = creator && creator.canPost === false;
   const disclosureLabel = brand_content_toggle
-    ? `Your ${isPhoto ? 'photo' : 'video'} will be labeled as "Paid partnership"`
+    ? `Your ${
+        isPhoto ? 'photo' : 'video'
+      } will be labeled as "Paid partnership"`
     : brand_organic_toggle
-    ? `Your ${isPhoto ? 'photo' : 'video'} will be labeled as "Promotional content"`
+    ? `Your ${
+        isPhoto ? 'photo' : 'video'
+      } will be labeled as "Promotional content"`
     : 'You need to indicate if your content promotes yourself, a third party, or both';
 
   // TikTok ignores every setting except the title / content when the posting
@@ -93,7 +94,7 @@ const TikTokSettings: FC<{
     }
     return t(
       'tiktok_restriction_upload_video',
-      'TikTok restriction: For upload-only video, TikTok does not accept a title or message. The content will default to "#Postiz" and you can edit it inside the TikTok app before publishing.'
+      'TikTok restriction: For upload-only video, TikTok does not accept a title or message. The content will default to "#Schedulify" and you can edit it inside the TikTok app before publishing.'
     );
   }, [hasMedia, isUploadMode, isVideo, t]);
 
@@ -169,8 +170,7 @@ const TikTokSettings: FC<{
       {!!creator?.maxVideoPostDurationSec && isVideo && !isUploadMode && (
         <div className="mb-[14px] text-[13px] opacity-80">
           {t('tiktok_max_duration', 'This account can post videos up to')}{' '}
-          {creator.maxVideoPostDurationSec}{' '}
-          {t('seconds', 'seconds')}.
+          {creator.maxVideoPostDurationSec} {t('seconds', 'seconds')}.
         </div>
       )}
       {tiktokRestrictionNotice && (
@@ -236,7 +236,12 @@ const TikTokSettings: FC<{
           </option>
         ))}
       </Select>
-      {isUploadMode && <div className="-mt-[23px] mb-[23px] text-red-600">After posting you fill find a notification inside your Inbox about your post (not content studio)</div>}
+      {isUploadMode && (
+        <div className="-mt-[23px] mb-[23px] text-red-600">
+          After posting you fill find a notification inside your Inbox about
+          your post (not content studio)
+        </div>
+      )}
       <div className={clsx('flex flex-col', directPostOnly)}>
         <Select
           label={
@@ -260,7 +265,7 @@ const TikTokSettings: FC<{
           {isBusiness
             ? t(
                 'tiktok_random_music_only_for_photos',
-                'This feature is available only for photos, it adds a random trending track from TikTok\'s commercial music library.'
+                "This feature is available only for photos, it adds a random trending track from TikTok's commercial music library."
               )
             : t(
                 'this_feature_available_only_for_photos',
@@ -371,7 +376,12 @@ const TikTokSettings: FC<{
             )}
           </div>
         </div>
-        <div className={clsx(!disclose && 'invisible h-0 overflow-hidden', 'mt-[20px]')}>
+        <div
+          className={clsx(
+            !disclose && 'invisible h-0 overflow-hidden',
+            'mt-[20px]'
+          )}
+        >
           <Checkbox
             variant="hollow"
             label={t('label_your_brand', 'Your brand')}
@@ -412,7 +422,10 @@ const TikTokSettings: FC<{
           </div>
         </div>
         <div className="mt-[20px] text-[14px] text-balance">
-          {t('by_posting_you_agree_to_tiktoks', "By posting, you agree to TikTok's")}{' '}
+          {t(
+            'by_posting_you_agree_to_tiktoks',
+            "By posting, you agree to TikTok's"
+          )}{' '}
           {brand_content_toggle && (
             <>
               <a

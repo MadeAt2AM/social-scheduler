@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
 import {
+  APP_NAME,
   LEGAL_CONTACT_EMAIL,
   LegalLink,
   PUBLIC_PAGE_STYLE,
+  SOURCE_CODE_URL,
 } from '@gitroom/frontend/components/custom/legal-page';
 
 // social-scheduler: the public home page. The proxy shows it at "/" to
@@ -28,7 +30,7 @@ async function signupOpen(): Promise<boolean> {
 }
 
 export const metadata: Metadata = {
-  title: 'Social Scheduler | Plan and publish to YouTube, Instagram and TikTok',
+  title: 'Schedulify by MadeAt2Am | Plan. Schedule. Grow.',
   description:
     'Plan, schedule and publish posts to YouTube, Instagram and TikTok from one calendar.',
 };
@@ -76,7 +78,14 @@ export default async function WelcomePage() {
     >
       <main className="mx-auto flex max-w-[980px] flex-col gap-[56px] px-[20px] py-[48px]">
         <header className="flex items-center justify-between gap-[16px]">
-          <div className="text-[18px] font-[700]">Social Scheduler</div>
+          <a href="/" aria-label={APP_NAME}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/schedulify-wordmark.png"
+              alt={APP_NAME}
+              style={{ height: 56, width: 'auto' }}
+            />
+          </a>
           <nav className="flex items-center gap-[18px] text-[14px]">
             <LegalLink href="/privacy">Privacy Policy</LegalLink>
             <LegalLink href="/terms">Terms of Service</LegalLink>
@@ -100,14 +109,18 @@ export default async function WelcomePage() {
         </header>
 
         <section className="flex flex-col gap-[18px]">
+          <div className="text-[16px] font-[600]" style={{ color: '#2563eb' }}>
+            Plan. Schedule. Grow.
+          </div>
           <h1 className="text-[40px] font-[700] leading-[1.15]">
             Plan, schedule and publish your posts to YouTube, Instagram and
             TikTok from one place.
           </h1>
           <p className="max-w-[720px] text-[18px] leading-[1.6] opacity-90">
-            Social Scheduler is a content planning tool for creators and small
-            teams. Write a post once, attach your video or photos, choose the
-            accounts it should go to, and publish now or at the time you pick.
+            Schedulify by MadeAt2Am is a content planning tool for creators and
+            small teams. Write a post once, attach your video or photos, choose
+            the accounts it should go to, and publish now or at the time you
+            pick.
           </p>
           <div className="flex flex-wrap items-center gap-[14px]">
             <a
@@ -170,7 +183,7 @@ export default async function WelcomePage() {
           <h2 className="text-[26px] font-[700]">Getting an account</h2>
           <p className="text-[16px] leading-[1.6] opacity-90">
             {open
-              ? 'Social Scheduler is open to everyone. Sign up with your email to get your own workspace with 10 GB of media storage, then connect your accounts. For any question, email '
+              ? 'Schedulify is open to everyone. Sign up with your email to get your own workspace with 10 GB of media storage, then connect your accounts. For any question, email '
               : 'Accounts are created by the administrator. To ask for one, or for any question, email '}
             <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
               {LEGAL_CONTACT_EMAIL}
@@ -180,12 +193,13 @@ export default async function WelcomePage() {
         </section>
 
         <footer className="flex flex-wrap gap-[16px] border-t border-[#e5e7eb] pt-[20px] text-[14px] opacity-80">
-          <span>Social Scheduler</span>
+          <span>{APP_NAME}</span>
           <LegalLink href="/privacy">Privacy Policy</LegalLink>
           <LegalLink href="/terms">Terms of Service</LegalLink>
           <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
             {LEGAL_CONTACT_EMAIL}
           </LegalLink>
+          <LegalLink href={SOURCE_CODE_URL}>Source code</LegalLink>
         </footer>
       </main>
     </div>

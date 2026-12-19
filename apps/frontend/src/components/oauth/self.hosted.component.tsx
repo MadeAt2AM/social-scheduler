@@ -100,13 +100,13 @@ export const OAuthSelfHosted: FC<{
       <div className="flex flex-col gap-[4px]">
         <div className="text-[16px] font-semibold">Use self-hosted</div>
         <div className="text-[14px] text-gray-400">
-          {appName} will work with your own Postiz instance. Postiz Cloud
-          relays its requests, and your API key is stored encrypted.
+          {appName} will work with your own Schedulify instance. Schedulify
+          Cloud relays its requests, and your API key is stored encrypted.
         </div>
       </div>
 
       {/* plain text fields: a password field makes browsers autofill the
-          saved Postiz login (email + password) into this form */}
+          saved Schedulify login (email + password) into this form */}
       <Input
         name="instance_url"
         label="Instance URL"
@@ -133,8 +133,9 @@ export const OAuthSelfHosted: FC<{
           spellCheck={false}
         />
         <div className="text-[12px] text-gray-400">
-          You can also paste the MCP URL from Settings &gt; Agents (Developers or
-          Public API on older versions) in the Instance URL, it includes the key.
+          You can also paste the MCP URL from Settings &gt; Agents (Developers
+          or Public API on older versions) in the Instance URL, it includes the
+          key.
         </div>
       </div>
 

@@ -197,7 +197,7 @@ export function withContinueProvider<TItem, TSelection>(
           {!!onBack && (
             <div className="mt-[24px]">
               <Button type="button" onClick={onBack}>
-                {t('back_to_postiz', 'Back to Postiz')}
+                {t('back_to_postiz', 'Back to Schedulify')}
               </Button>
             </div>
           )}
@@ -296,12 +296,16 @@ export function withContinueProvider<TItem, TSelection>(
           })}
         </div>
         <div className="flex gap-[10px]">
-          <Button disabled={!selections.length || isSaving} loading={isSaving} onClick={handleSave}>
+          <Button
+            disabled={!selections.length || isSaving}
+            loading={isSaving}
+            onClick={handleSave}
+          >
             {t('save', 'Save')}
           </Button>
           {!!onBack && hasDisabled && (
             <Button type="button" secondary={true} onClick={onBack}>
-              {t('back_to_postiz', 'Back to Postiz')}
+              {t('back_to_postiz', 'Back to Schedulify')}
             </Button>
           )}
         </div>

@@ -23,7 +23,7 @@ export const BillingAfter = () => {
         <h1 className="text-3xl [@media(max-width:1024px)]:text-xl">
           {t(
             'join_10000_entrepreneurs_who_use_postiz',
-            'Join 10,000+ Entrepreneurs Who Use Postiz'
+            'Join 10,000+ Entrepreneurs Who Use Schedulify'
           )}
           <br />
           {t(
@@ -89,7 +89,10 @@ export const BillingAfter = () => {
                 </svg>
               </div>
               <div>
-                {t('cancel_anytime_hassle_free', 'Cancel anytime, from settings')}
+                {t(
+                  'cancel_anytime_hassle_free',
+                  'Cancel anytime, from settings'
+                )}
               </div>
             </div>
           </div>

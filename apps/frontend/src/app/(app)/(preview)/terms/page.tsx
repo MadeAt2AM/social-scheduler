@@ -7,8 +7,8 @@ import {
 } from '@gitroom/frontend/components/custom/legal-page';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Social Scheduler',
-  description: 'The terms for using Social Scheduler.',
+  title: 'Terms of Service | Schedulify by MadeAt2Am',
+  description: 'The terms for using Schedulify by MadeAt2Am.',
 };
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service">
       <LegalSection title="Agreement">
         <p>
-          These terms apply to your use of Social Scheduler at
+          These terms apply to your use of Schedulify by MadeAt2Am at
           scheduler.miniprojectlab.com (the &quot;service&quot;). By signing in
           or using the service, you agree to them and to our{' '}
           <LegalLink href="/privacy">Privacy Policy</LegalLink>. If you do not

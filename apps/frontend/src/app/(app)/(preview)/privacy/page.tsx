@@ -7,9 +7,9 @@ import {
 } from '@gitroom/frontend/components/custom/legal-page';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Social Scheduler',
+  title: 'Privacy Policy | Schedulify by MadeAt2Am',
   description:
-    'How Social Scheduler collects, uses, stores and deletes your information.',
+    'How Schedulify by MadeAt2Am collects, uses, stores and deletes your information.',
 };
 
 export default function PrivacyPage() {
@@ -17,10 +17,10 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy">
       <LegalSection title="About this service">
         <p>
-          Social Scheduler (at scheduler.miniprojectlab.com) is a free tool for
-          planning and publishing posts to your own social media accounts. It is
-          based on the open-source Postiz project. This policy explains what
-          information the service handles, why, and how you can remove it.
+          Schedulify by MadeAt2Am (at scheduler.miniprojectlab.com) is a free
+          tool for planning and publishing posts to your own social media
+          accounts. Its source code is public on GitHub. This policy explains
+          what information the service handles, why, and how you can remove it.
         </p>
       </LegalSection>
 

@@ -361,9 +361,7 @@ export const ContinueIntegration: FC<{
                   } channels added, ${failed[0].error}`
                 )
               : 'Channel Added'
-          }${
-            twoStepState.onboarding ? '&onboarding=true' : ''
-          }`,
+          }${twoStepState.onboarding ? '&onboarding=true' : ''}`,
           twoStepState.returnURL,
           'Channel Added'
         );
@@ -489,7 +487,7 @@ export const ContinueIntegration: FC<{
             <h1 className="text-[24px] leading-[32px] font-semibold text-center">
               {t(
                 'connect_confirm_title',
-                'Connect your {{platform}} to the Postiz workspace "{{workspace}}"?',
+                'Connect your {{platform}} to the Schedulify workspace "{{workspace}}"?',
                 values
               )}
             </h1>

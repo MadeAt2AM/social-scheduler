@@ -64,3 +64,10 @@ want them. `build-containers.yml` only runs on tags.
 - `apps/frontend/src/components/new-launch/providers/tiktok/tiktok.provider.tsx` and `tiktok.dto.ts`, plus `creatorInfo()` in `tiktok.provider.ts`: the TikTok post screen follows TikTok's content sharing guidelines (creator nickname, privacy options from creator info with no default, interactions off by default and greyed when the creator disabled them, disclosure labels, Music Usage Confirmation line, processing notice).
 - Sign-up: the home page asks the backend (`/signup-status`, public, `apps/backend/src/custom/signup-status.controller.ts`) whether the admin set "Who can create an account" to Anyone, and shows Sign up and open wording only then.
 - Domain is `scheduler.miniprojectlab.com`. On an existing app the deploy script only rewrites the `APP_URL` line of the Dokploy environment when the domain changes; every other line stays as it is.
+
+## Branding: Schedulify by MadeAt2Am
+
+- Icon `apps/frontend/public/schedulify-icon.png` (sidebar, small spots), wordmark `schedulify-wordmark.png` (home, legal pages, sign-in, connect link), favicons `favicon.ico`, `favicon.png`, `postiz-fav.png` (same file name, new picture) and `apple-touch-icon.png`.
+- `components/new-layout/logo.tsx` and `components/ui/logo-text.component.tsx` show those images. The sign-in page shows the tagline instead of Postiz's user count and testimonials.
+- The word "Postiz" in strings people see (UI text, translations, emails, tool descriptions) is now "Schedulify". Code comments, package names, env vars and documentation links (docs.postiz.com) are unchanged.
+- Postiz is AGPL-3.0: `LICENSE` and copyright notices stay, and the public pages link to this repo as "Source code".

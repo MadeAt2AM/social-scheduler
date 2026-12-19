@@ -15,6 +15,9 @@ export const PUBLIC_PAGE_STYLE = {
   colorScheme: 'light' as const,
 };
 export const PUBLIC_LINK_COLOR = '#5b21b6';
+// The app is AGPL-3.0 (based on open-source software); its source stays public.
+export const SOURCE_CODE_URL = 'https://github.com/MadeAt2AM/social-scheduler';
+export const APP_NAME = 'Schedulify by MadeAt2Am';
 
 export const LegalSection = ({
   title,
@@ -62,7 +65,14 @@ export const LegalPage = ({
   >
     <main className="mx-auto flex max-w-[820px] flex-col gap-[28px] px-[20px] py-[48px]">
       <header className="flex flex-col gap-[8px]">
-        <div className="text-[14px] opacity-70">Social Scheduler</div>
+        <a href="/" aria-label={APP_NAME}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/schedulify-wordmark.png"
+            alt={APP_NAME}
+            style={{ height: 48, width: 'auto' }}
+          />
+        </a>
         <h1 className="text-[32px] font-[700]">{title}</h1>
         <div className="text-[14px] opacity-70">
           Effective {LEGAL_EFFECTIVE_DATE}
@@ -76,6 +86,7 @@ export const LegalPage = ({
           {LEGAL_CONTACT_EMAIL}
         </LegalLink>
         <LegalLink href="/auth/login">Sign in</LegalLink>
+        <LegalLink href={SOURCE_CODE_URL}>Source code</LegalLink>
       </footer>
     </main>
   </div>
