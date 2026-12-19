@@ -7,6 +7,15 @@ import { ReactNode } from 'react';
 export const LEGAL_EFFECTIVE_DATE = '19 December 2026';
 export const LEGAL_CONTACT_EMAIL = 'chris@cyberslide.net';
 
+// Fixed colours: these public pages must not follow the app's light or dark
+// theme, which can leave dark text on a dark background.
+export const PUBLIC_PAGE_STYLE = {
+  backgroundColor: '#ffffff',
+  color: '#1b1d21',
+  colorScheme: 'light' as const,
+};
+export const PUBLIC_LINK_COLOR = '#5b21b6';
+
 export const LegalSection = ({
   title,
   children,
@@ -32,6 +41,7 @@ export const LegalLink = ({
   <a
     href={href}
     className="underline hover:opacity-80"
+    style={{ color: PUBLIC_LINK_COLOR }}
     target={href.startsWith('http') ? '_blank' : undefined}
     rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
   >
@@ -46,7 +56,10 @@ export const LegalPage = ({
   title: string;
   children: ReactNode;
 }) => (
-  <div className="min-h-screen w-full overflow-y-auto">
+  <div
+    className="fixed inset-0 z-[1000] w-full overflow-y-auto"
+    style={PUBLIC_PAGE_STYLE}
+  >
     <main className="mx-auto flex max-w-[820px] flex-col gap-[28px] px-[20px] py-[48px]">
       <header className="flex flex-col gap-[8px]">
         <div className="text-[14px] opacity-70">Social Scheduler</div>
@@ -56,7 +69,7 @@ export const LegalPage = ({
         </div>
       </header>
       {children}
-      <footer className="flex gap-[16px] border-t border-white/10 pt-[20px] text-[14px] opacity-80">
+      <footer className="flex gap-[16px] border-t border-[#e5e7eb] pt-[20px] text-[14px] opacity-80">
         <LegalLink href="/privacy">Privacy Policy</LegalLink>
         <LegalLink href="/terms">Terms of Service</LegalLink>
         <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>

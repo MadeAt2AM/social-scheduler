@@ -17,19 +17,27 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy">
       <LegalSection title="About this service">
         <p>
-          Social Scheduler (at scheduler.miniprojectlab.com) is a free tool
-          for planning and publishing posts to your own social media accounts.
-          It is based on the open-source Postiz project. This policy
-          explains what information the service handles, why, and how you can
-          remove it.
+          Social Scheduler (at scheduler.miniprojectlab.com) is a free tool for
+          planning and publishing posts to your own social media accounts. It is
+          based on the open-source Postiz project. This policy explains what
+          information the service handles, why, and how you can remove it.
         </p>
       </LegalSection>
 
       <LegalSection title="Information we collect">
         <p>
-          <strong>Account details.</strong> Your name, email address and a
-          securely hashed password, which the administrator or you enter when
-          your account is created.
+          <strong>Account details.</strong> When you sign up, you give us your
+          name, email address and a password, which we store only in hashed
+          form. We also create a workspace for you. If the administrator creates
+          your account instead, they enter your name and email, and you set your
+          own password.
+        </p>
+        <p>
+          <strong>Email verification.</strong> We send a link to the email
+          address you sign up with, to confirm it is yours before you can use
+          the account. We use your email address only for messages about your
+          account, such as this link, password resets and notices about your
+          posts. We do not send marketing emails.
         </p>
         <p>
           <strong>Connected social accounts.</strong> When you connect a channel
@@ -155,19 +163,24 @@ export default function PrivacyPage() {
           above.
         </p>
         <p>
-          Uploaded media is deleted automatically 7 days after every post that
-          uses it has been published. Account details, posts and connected
-          accounts are kept while your account is active. When you disconnect a
-          channel, we stop using its tokens. When your account is deleted, we
-          delete your account details, connected account tokens and media.
+          Each account can store up to 10 GB of uploaded media. Uploaded media
+          is deleted automatically 7 days after every post that uses it has been
+          published. Account details, posts and connected accounts are kept
+          while your account is active. When you disconnect a channel, we stop
+          using its tokens. When you delete your account, we remove your name,
+          email address and password from it, and close any workspace that only
+          you belong to, removing its connected accounts and their tokens. To
+          have any media you uploaded removed straight away as well, email us at
+          the address below.
         </p>
       </LegalSection>
 
       <LegalSection title="Your choices and rights">
         <p>
           You can view and change your posts and connected channels at any time
-          in the app, disconnect any channel, and delete your media. To get a
-          copy of your data, correct it, or have your account and data deleted,
+          in the app, disconnect any channel, and delete your media. You can
+          delete your account yourself from Settings in the app. To get a copy
+          of your data, correct it, or ask us to delete your account for you,
           email{' '}
           <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
             {LEGAL_CONTACT_EMAIL}

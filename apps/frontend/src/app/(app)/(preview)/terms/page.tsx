@@ -17,8 +17,8 @@ export default function TermsPage() {
       <LegalSection title="Agreement">
         <p>
           These terms apply to your use of Social Scheduler at
-          scheduler.miniprojectlab.com (the &quot;service&quot;). By signing in or
-          using the service, you agree to them and to our{' '}
+          scheduler.miniprojectlab.com (the &quot;service&quot;). By signing in
+          or using the service, you agree to them and to our{' '}
           <LegalLink href="/privacy">Privacy Policy</LegalLink>. If you do not
           agree, please do not use the service.
         </p>
@@ -29,13 +29,21 @@ export default function TermsPage() {
           The service lets you connect your own social media accounts, such as
           YouTube, Instagram and TikTok, and create, schedule and publish posts
           to them. It is provided free of charge. You can create an account
-          yourself when sign-up is open, or the administrator can create one
-          for you.
+          yourself when sign-up is open, or the administrator can create one for
+          you.
         </p>
       </LegalSection>
 
       <LegalSection title="Your account">
         <ul className="list-disc ps-[20px]">
+          <li>
+            Anyone can sign up while sign-up is open. Each account gets its own
+            workspace. You need to confirm your email address before you can use
+            it.
+          </li>
+          <li>
+            Give accurate details when you sign up, and keep them up to date.
+          </li>
           <li>Keep your password safe and do not share your account.</li>
           <li>
             You are responsible for what happens in your account and workspace,
@@ -86,7 +94,9 @@ export default function TermsPage() {
 
       <LegalSection title="Storage">
         <p>
-          Each account has a storage limit for uploaded media, and media is
+          Each account can store up to 10 GB of uploaded media. When you reach
+          the limit, you can import media from a link instead, for example from
+          Google Drive, Dropbox, OneDrive or Cloudinary. Uploaded media is
           deleted automatically 7 days after its posts are published. Keep your
           own copies of anything you want to keep.
         </p>
@@ -113,7 +123,9 @@ export default function TermsPage() {
       <LegalSection title="Ending your use">
         <p>
           You can stop using the service at any time, disconnect your channels,
-          and ask us to delete your account and data at{' '}
+          and delete your account yourself from Settings in the app. The{' '}
+          <LegalLink href="/privacy">Privacy Policy</LegalLink> explains what is
+          removed. You can also ask us to delete it at{' '}
           <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
             {LEGAL_CONTACT_EMAIL}
           </LegalLink>

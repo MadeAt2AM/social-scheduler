@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import {
   LEGAL_CONTACT_EMAIL,
   LegalLink,
+  PUBLIC_PAGE_STYLE,
 } from '@gitroom/frontend/components/custom/legal-page';
 
 // social-scheduler: the public home page. The proxy shows it at "/" to
@@ -14,7 +15,9 @@ export const dynamic = 'force-dynamic';
 async function signupOpen(): Promise<boolean> {
   try {
     const res = await fetch(
-      `${process.env.BACKEND_INTERNAL_URL || 'http://localhost:3000'}/signup-status`,
+      `${
+        process.env.BACKEND_INTERNAL_URL || 'http://localhost:3000'
+      }/signup-status`,
       { cache: 'no-store' }
     );
     if (!res.ok) return false;
@@ -67,20 +70,28 @@ const steps = [
 export default async function WelcomePage() {
   const open = await signupOpen();
   return (
-    <div className="min-h-screen w-full overflow-y-auto">
+    <div
+      className="fixed inset-0 z-[1000] w-full overflow-y-auto"
+      style={PUBLIC_PAGE_STYLE}
+    >
       <main className="mx-auto flex max-w-[980px] flex-col gap-[56px] px-[20px] py-[48px]">
         <header className="flex items-center justify-between gap-[16px]">
           <div className="text-[18px] font-[700]">Social Scheduler</div>
           <nav className="flex items-center gap-[18px] text-[14px]">
             <LegalLink href="/privacy">Privacy Policy</LegalLink>
             <LegalLink href="/terms">Terms of Service</LegalLink>
-            <a href="/auth/login" className="font-[600] hover:opacity-80">
+            <a
+              href="/auth/login"
+              className="font-[600] hover:opacity-80"
+              style={{ color: '#1b1d21' }}
+            >
               Sign in
             </a>
             {open && (
               <a
                 href="/auth"
-                className="rounded-[8px] bg-[#612BD3] px-[16px] py-[8px] font-[600] text-white hover:opacity-90"
+                className="rounded-[8px] bg-[#612BD3] px-[16px] py-[8px] font-[600] hover:opacity-90"
+                style={{ backgroundColor: '#5b21b6', color: '#ffffff' }}
               >
                 Sign up
               </a>
@@ -101,12 +112,17 @@ export default async function WelcomePage() {
           <div className="flex flex-wrap items-center gap-[14px]">
             <a
               href={open ? '/auth' : '/auth/login'}
-              className="inline-block rounded-[8px] bg-[#612BD3] px-[22px] py-[12px] text-[16px] font-[600] text-white hover:opacity-90"
+              className="inline-block rounded-[8px] bg-[#612BD3] px-[22px] py-[12px] text-[16px] font-[600] hover:opacity-90"
+              style={{ backgroundColor: '#5b21b6', color: '#ffffff' }}
             >
               {open ? 'Create your free account' : 'Sign in to your workspace'}
             </a>
             {open && (
-              <a href="/auth/login" className="text-[15px] underline hover:opacity-80">
+              <a
+                href="/auth/login"
+                className="text-[15px] underline hover:opacity-80"
+                style={{ color: '#5b21b6' }}
+              >
                 I already have an account
               </a>
             )}
@@ -119,7 +135,7 @@ export default async function WelcomePage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="flex flex-col gap-[8px] rounded-[12px] border border-white/10 p-[18px]"
+                className="flex flex-col gap-[8px] rounded-[12px] border border-[#e5e7eb] p-[18px]"
               >
                 <h3 className="text-[17px] font-[600]">{f.title}</h3>
                 <p className="text-[15px] leading-[1.6] opacity-85">{f.text}</p>
@@ -163,7 +179,7 @@ export default async function WelcomePage() {
           </p>
         </section>
 
-        <footer className="flex flex-wrap gap-[16px] border-t border-white/10 pt-[20px] text-[14px] opacity-80">
+        <footer className="flex flex-wrap gap-[16px] border-t border-[#e5e7eb] pt-[20px] text-[14px] opacity-80">
           <span>Social Scheduler</span>
           <LegalLink href="/privacy">Privacy Policy</LegalLink>
           <LegalLink href="/terms">Terms of Service</LegalLink>
