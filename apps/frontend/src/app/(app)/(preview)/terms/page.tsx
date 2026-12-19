@@ -28,9 +28,9 @@ export default function TermsPage() {
         <p>
           The service lets you connect your own social media accounts, such as
           YouTube, Instagram and TikTok, and create, schedule and publish posts
-          to them. It is a private, invitation-only service, provided free of
-          charge to a small group of people. Accounts are created by the
-          administrator.
+          to them. It is provided free of charge. You can create an account
+          yourself when sign-up is open, or the administrator can create one
+          for you.
         </p>
       </LegalSection>
 

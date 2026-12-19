@@ -62,4 +62,5 @@ want them. `build-containers.yml` only runs on tags.
 
 - `apps/frontend/src/app/(app)/(preview)/welcome/page.tsx`: public home page. `proxy.ts` shows it at `/` to signed-out visitors (signed-in people still go to the calendar).
 - `apps/frontend/src/components/new-launch/providers/tiktok/tiktok.provider.tsx` and `tiktok.dto.ts`, plus `creatorInfo()` in `tiktok.provider.ts`: the TikTok post screen follows TikTok's content sharing guidelines (creator nickname, privacy options from creator info with no default, interactions off by default and greyed when the creator disabled them, disclosure labels, Music Usage Confirmation line, processing notice).
+- Sign-up: the home page asks the backend (`/signup-status`, public, `apps/backend/src/custom/signup-status.controller.ts`) whether the admin set "Who can create an account" to Anyone, and shows Sign up and open wording only then.
 - Domain is `scheduler.miniprojectlab.com`. On an existing app the deploy script only rewrites the `APP_URL` line of the Dokploy environment when the domain changes; every other line stays as it is.

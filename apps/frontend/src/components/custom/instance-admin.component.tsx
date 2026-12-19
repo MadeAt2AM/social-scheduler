@@ -234,7 +234,7 @@ const GeneralSettingsCard: FC = () => {
           onChange={(e) => setForm({ ...form, signupMode: e.target.value })}>
           <option value="closed">Only me, from this admin area</option>
           <option value="allowlist">People on the email list below</option>
-          <option value="open">Anyone (not recommended)</option>
+          <option value="open">Anyone can sign up (public)</option>
         </select>
       </label>
       {form.signupMode === 'allowlist' && (

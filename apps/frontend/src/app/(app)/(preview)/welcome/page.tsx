@@ -7,6 +7,23 @@ import {
 // social-scheduler: the public home page. The proxy shows it at "/" to
 // signed-out visitors; signed-in people still go straight to the calendar.
 
+export const dynamic = 'force-dynamic';
+
+// Whether anyone can sign up, from the admin's "Who can create an account"
+// setting, so this page never says more than is true.
+async function signupOpen(): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `${process.env.BACKEND_INTERNAL_URL || 'http://localhost:3000'}/signup-status`,
+      { cache: 'no-store' }
+    );
+    if (!res.ok) return false;
+    return !!(await res.json())?.open;
+  } catch {
+    return false;
+  }
+}
+
 export const metadata: Metadata = {
   title: 'Social Scheduler | Plan and publish to YouTube, Instagram and TikTok',
   description:
@@ -41,13 +58,14 @@ const features = [
 ];
 
 const steps = [
-  'Sign in to your workspace.',
+  'Create your account, or sign in if you already have one.',
   'Connect your YouTube, Instagram and TikTok accounts. You approve each one on the platform’s own sign-in screen.',
   'Create a post, upload or import your media, and choose the channels.',
   'Review the preview and settings for each platform, then schedule it or publish now.',
 ];
 
-export default function WelcomePage() {
+export default async function WelcomePage() {
+  const open = await signupOpen();
   return (
     <div className="min-h-screen w-full overflow-y-auto">
       <main className="mx-auto flex max-w-[980px] flex-col gap-[56px] px-[20px] py-[48px]">
@@ -56,12 +74,17 @@ export default function WelcomePage() {
           <nav className="flex items-center gap-[18px] text-[14px]">
             <LegalLink href="/privacy">Privacy Policy</LegalLink>
             <LegalLink href="/terms">Terms of Service</LegalLink>
-            <a
-              href="/auth/login"
-              className="rounded-[8px] bg-[#612BD3] px-[16px] py-[8px] font-[600] text-white hover:opacity-90"
-            >
+            <a href="/auth/login" className="font-[600] hover:opacity-80">
               Sign in
             </a>
+            {open && (
+              <a
+                href="/auth"
+                className="rounded-[8px] bg-[#612BD3] px-[16px] py-[8px] font-[600] text-white hover:opacity-90"
+              >
+                Sign up
+              </a>
+            )}
           </nav>
         </header>
 
@@ -75,13 +98,18 @@ export default function WelcomePage() {
             teams. Write a post once, attach your video or photos, choose the
             accounts it should go to, and publish now or at the time you pick.
           </p>
-          <div>
+          <div className="flex flex-wrap items-center gap-[14px]">
             <a
-              href="/auth/login"
+              href={open ? '/auth' : '/auth/login'}
               className="inline-block rounded-[8px] bg-[#612BD3] px-[22px] py-[12px] text-[16px] font-[600] text-white hover:opacity-90"
             >
-              Sign in to your workspace
+              {open ? 'Create your free account' : 'Sign in to your workspace'}
             </a>
+            {open && (
+              <a href="/auth/login" className="text-[15px] underline hover:opacity-80">
+                I already have an account
+              </a>
+            )}
           </div>
         </section>
 
@@ -125,8 +153,9 @@ export default function WelcomePage() {
         <section className="flex flex-col gap-[12px]">
           <h2 className="text-[26px] font-[700]">Getting an account</h2>
           <p className="text-[16px] leading-[1.6] opacity-90">
-            Accounts are created by the administrator. To ask for one, or for
-            any question, email{' '}
+            {open
+              ? 'Social Scheduler is open to everyone. Sign up with your email to get your own workspace with 10 GB of media storage, then connect your accounts. For any question, email '
+              : 'Accounts are created by the administrator. To ask for one, or for any question, email '}
             <LegalLink href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
               {LEGAL_CONTACT_EMAIL}
             </LegalLink>
