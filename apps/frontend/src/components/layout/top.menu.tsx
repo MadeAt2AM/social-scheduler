@@ -19,6 +19,8 @@ interface MenuItemInterface {
 export const useMenuItem = () => {
   const { isGeneral, automations } = useVariables();
   const t = useT();
+  // social-scheduler customisation: the instance admin sees an Admin item
+  const menuUser = useUser();
 
   const firstMenu = [
     {
@@ -236,6 +238,29 @@ export const useMenuItem = () => {
       ),
       path: '/settings',
       role: ['ADMIN', 'USER', 'SUPERADMIN'],
+    },
+    {
+      // social-scheduler customisation: accounts, sign-up, storage and SMTP
+      name: 'Admin',
+      hide: !(menuUser as any)?.admin && !menuUser?.isSuperAdmin,
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="21"
+          viewBox="0 0 20 21"
+          fill="none"
+        >
+          <path
+            d="M10 2.5L3.33 5v5.42c0 4.2 2.85 8.13 6.67 9.08 3.82-.95 6.67-4.88 6.67-9.08V5L10 2.5Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      path: '/admin/instance',
     },
   ] satisfies MenuItemInterface[] as MenuItemInterface[];
 

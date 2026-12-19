@@ -36,4 +36,10 @@ export class SignupGateService {
     }
     return false;
   }
+
+  // Run right after an account is created, so the first account (or one in
+  // INSTANCE_ADMIN_EMAILS) is the admin straight away, not a minute later
+  async afterRegister() {
+    await this._settings.promoteInstanceAdmins().catch(() => {});
+  }
 }

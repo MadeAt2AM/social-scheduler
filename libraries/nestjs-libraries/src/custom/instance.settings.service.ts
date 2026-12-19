@@ -82,7 +82,7 @@ export class InstanceSettingsService implements OnModuleInit, OnModuleDestroy {
 
   // Emails in INSTANCE_ADMIN_EMAILS are instance admins. With none set, the
   // first account ever created is the admin, so a fresh install always has one
-  private async promoteInstanceAdmins() {
+  async promoteInstanceAdmins() {
     const emails = envList(process.env.INSTANCE_ADMIN_EMAILS);
     if (emails.length) {
       await this._prisma.user.updateMany({

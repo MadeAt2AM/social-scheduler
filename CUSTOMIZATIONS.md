@@ -32,6 +32,7 @@ its changes small and in their own folders so upstream releases merge easily.
 | `apps/backend/src/api/api.module.ts` | Registers the two custom controllers |
 | `apps/frontend/src/components/media/media.component.tsx` | Adds the Import from link button |
 | `apps/frontend/src/components/layout/impersonate.tsx` | Adds an Admin link to the admin bar |
+| `apps/frontend/src/components/layout/top.menu.tsx` | Adds an Admin item to the main menu for the instance admin |
 
 ## Taking upstream updates
 

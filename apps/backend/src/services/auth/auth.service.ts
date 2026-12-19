@@ -92,6 +92,7 @@ export class AuthService {
           ip,
           userAgent
         );
+        await this._signupGate.afterRegister();
 
         this._attributionService
           .lead(create.users[0].user, body.attribution)
@@ -245,6 +246,7 @@ export class AuthService {
       ip,
       userAgent
     );
+    await this._signupGate.afterRegister();
 
     this._track('register', providerUser.email, body.datafast_visitor_id).catch(
       (err) => {}
