@@ -77,3 +77,7 @@ want them. `build-containers.yml` only runs on tags.
 - `libraries/nestjs-libraries/src/integrations/social/tiktok.buffer.provider.ts` (identifier `tiktok-buffer`), settings `dtos/posts/providers-settings/tiktok.buffer.dto.ts`, screen `apps/frontend/src/components/new-launch/providers/tiktok-buffer/`. Registered in `integration.manager.ts`, `all.providers.settings.ts` and `show.all.providers.tsx`.
 - Each person connects with their own Buffer API key (needs posts, assets and account access) and, if they have several, the TikTok channel name. The key is stored with the channel token, which the app encrypts at rest.
 - At publish time the media is uploaded to Buffer from its public URL (`uploads.buffer.com/uploads/url`), then `createPost` runs with `mode: shareNow`; the status is polled with the `post` query until `sent` or `error`.
+
+## Large uploads
+
+- `var/docker/nginx.conf`: `client_body_timeout`, `send_timeout`, and for `/api/` `proxy_send_timeout` and `proxy_read_timeout` raised to 600s (from nginx's 60s default), so uploads of large videos no longer end in a 504. The size cap stays at 2G in nginx and 1 GB per video in the backend.
